@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-labelledby="title desc">
+<title id="title">After You Buy pixel cat journal icon</title>
+<desc id="desc">The Before You Buy cat mascot now peeks over an open mint journal, with a peach-colored bookmark star.</desc>
+<rect width="36" height="36" rx="9" fill="#173D31"/>
+<!-- Familiar square pixel-cat ears -->
+<path d="M7 9h4V6h4v4h6V6h4v3h4v13H7Z" fill="#DBEBC7"/>
+<path d="M10 13h16v9H10Z" fill="#BFD7B8"/>
+<!-- Calm, curious face -->
+<path d="M12 17h4v2h-4zm9 0h4v2h-4z" fill="#173D31"/>
+<rect x="17" y="20" width="3" height="2" fill="#CE916A"/>
+<!-- Pixel notebook opening: story continues below the mascot -->
+<path d="M5 23h11l2 2 2-2h11v8H20l-2 2-2-2H5z" fill="#F8F4E8"/>
+<path d="M18 25v7" stroke="#86A98B" stroke-width="1.6"/>
+<path d="M8 26h6m-6 3h5m9-3h5m-5 3h4" stroke="#91B497" stroke-width="1.5"/>
+<path d="M29 3l.8 2.2L32 6l-2.2.8L29 9l-.8-2.2L26 6l2.2-.8Z" fill="#E7AA79"/>
+</svg>

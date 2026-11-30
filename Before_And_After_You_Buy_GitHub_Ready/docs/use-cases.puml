@@ -1,0 +1,28 @@
+@startuml
+left to right direction
+actor "Player (classroom demo)" as Player
+rectangle "After You Buy (Project 2)" {
+  usecase "View purchase journal" as View
+  usecase "Add a purchase" as Add
+  usecase "Edit a purchase" as Edit
+  usecase "Set play status" as Status
+  usecase "Rate 1 to 5 stars" as Stars
+  usecase "Judge whether it was worth it" as Worth
+  usecase "Write a reflection" as Reflect
+  usecase "Delete a purchase" as Delete
+  usecase "Search / filter journal" as Filter
+}
+Player --> View
+Player --> Add
+Player --> Edit
+Player --> Delete
+Player --> Filter
+Status ..> Edit : <<extend>>
+Stars ..> Edit : <<extend>>
+Worth ..> Edit : <<extend>>
+Reflect ..> Edit : <<extend>>
+note right of Player
+  No account or owner isolation
+  in the current classroom demo.
+end note
+@enduml

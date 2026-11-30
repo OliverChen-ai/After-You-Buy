@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="project-version" content="4">
+  <meta name="theme-color" content="#fbf9f3">
+  <meta name="description" content="Explore PC game deals, find a game, and compare current prices across stores with data from CheapShark.">
+  <title>Before You Buy | Find your next game. Know your deal.</title>
+  <link rel="icon" type="image/svg+xml" href="assets/pixel-cat.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/app.js"></script>
+  <script defer src="js/planner.js"></script>
+</head>
+<body>
+ <div class="site-frame">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="shell nav-wrap">
+      <a class="brand" href="#top" aria-label="Before You Buy, back to top">
+        <img src="assets/pixel-cat.svg" alt="" width="38" height="38" class="brand-icon">
+        <span>before<span class="brand-accent">you</span>buy<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#explorer" data-show-deals>Browse deals</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#data-notes">Data &amp; sources</a>
+        <a href="/after-you-buy/">After You Buy</a>
+      </nav>
+      <a class="saved-nav" href="#saved-games"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4h12v17l-6-4-6 4Z"/></svg> Saved games <span id="saved-count">0</span></a>
+      <a class="header-search" href="#explorer" data-show-games><span aria-hidden="true">⌕</span> Find a game <span aria-hidden="true">→</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero-section" aria-labelledby="hero-heading">
+      <div class="hero shell">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> PLAY AT YOUR OWN PACE</p>
+          <h1 id="hero-heading">Find your next game.<br><span>Know your deal.</span></h1>
+          <p class="hero-desc">Compare PC game prices across stores, all in one place. Save a few you like and see how they fit your budget.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#explorer" data-show-games><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg> Search for a game <span aria-hidden="true">→</span></a>
+            <a class="button button-outline" href="#explorer" data-show-deals>Browse deals <span aria-hidden="true">→</span></a>
+            <a class="button button-outline" id="after-you-buy-hero-link" href="/after-you-buy/" aria-label="Open After You Buy purchase journal">After You Buy <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="hero-footnote">PC digital stores · Prices in USD · No account needed</p>
+          <div class="featured-stores" aria-label="Examples of stores in CheapShark data">
+            <p class="mini-heading">STORES WE CHECK <span class="mini-heading-note">from the live API</span></p>
+            <div class="store-ribbon" id="store-ribbon" aria-live="polite"><span class="store-ribbon-loading">Loading participating stores…</span></div>
+          </div>
+        </div>
+        <figure class="hero-art" aria-hidden="true"><img src="assets/cozy-arcade-hero-v4.webp" alt="" width="952" height="671" fetchpriority="high" decoding="async"></figure>
+      </div>
+    </section>
+
+    <section class="benefit-line" aria-label="Before You Buy at a glance">
+      <div class="shell benefit-list">
+        <span><span class="benefit-dot" aria-hidden="true"></span> Live API data</span>
+        <span>Compare PC game stores</span>
+        <span>Current offers + recorded lows</span>
+        <span>Always labelled in USD</span>
+      </div>
+    </section>
+
+    <section class="explorer-section shell" id="explorer" aria-labelledby="explorer-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> READY WHEN YOU ARE</p><h2 id="explorer-heading">What are you <span>looking for?</span></h2></div>
+        <p>Explore what fits your budget, or look up a game you already have in mind.</p>
+      </div>
+      <div class="workspace">
+        <div class="mode-toggle" role="tablist" aria-label="Explore method">
+          <button type="button" id="tab-deals" class="mode-button is-active" role="tab" aria-controls="panel-deals" aria-selected="true" tabindex="0"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11V5a2 2 0 0 1 2-2h6l10 10-8 8L3 11Z"/><circle cx="8" cy="8" r="1.2"/></svg> Browse deals</button>
+          <button type="button" id="tab-games" class="mode-button" role="tab" aria-controls="panel-games" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg> Find a game</button>
+        </div>
+        <div class="controls-panel" id="panel-deals" role="tabpanel" aria-labelledby="tab-deals">
+          <form id="deals-form" autocomplete="off">
+            <div class="control-grid">
+              <label class="field" for="budget">Maximum price <span class="field-caption">for one game, USD</span>
+                <select id="budget" name="budget"><option value="">Any price</option><option value="10">$10 or less</option><option value="20" selected>$20 or less</option><option value="30">$30 or less</option><option value="40">$40 or less</option></select>
+              </label>
+              <label class="field" for="sort">Sort by <span class="field-caption">what matters to you</span>
+                <select id="sort" name="sort"><option value="DealRating">Deal rating</option><option value="Savings">Largest discount</option><option value="Price">Lowest listed price</option><option value="Recent">Recently updated</option></select>
+              </label>
+              <label class="field field-checkbox" for="on-sale"><span>Offer type</span><span class="field-caption">choose what to include</span><span class="checkline"><input id="on-sale" type="checkbox" checked><span>On sale only</span></span></label>
+              <button type="submit" class="button button-primary control-submit">Update deals <span aria-hidden="true">→</span></button>
+            </div>
+          </form>
+        </div>
+        <div class="controls-panel" id="panel-games" role="tabpanel" aria-labelledby="tab-games" hidden>
+          <form id="search-form" role="search">
+            <label class="search-label" for="game-query">Search for a specific PC game</label>
+            <div class="search-row">
+              <div class="search-field"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="game-query" name="query" type="search" placeholder="Try Portal, Hades, Stardew Valley…" maxlength="80" minlength="2" autocomplete="off" required></div>
+              <button class="button button-primary control-submit" type="submit">Search games <span aria-hidden="true">→</span></button>
+            </div>
+          </form>
+          <div class="quick-search"><span>Try a search:</span><button type="button" data-example="Portal">Portal</button><button type="button" data-example="Hades">Hades</button><button type="button" data-example="Stardew Valley">Stardew Valley</button></div>
+        </div>
+        <div class="results-head">
+          <div><p class="eyebrow eyebrow-results">LIVE RESULTS</p><h3 id="results-title">Games within your budget</h3><p id="result-context">Current prices from participating PC game stores.</p></div>
+          <p class="results-meta" id="results-meta" aria-live="polite">Connecting to CheapShark…</p>
+        </div>
+        <div class="cards-grid" id="results" aria-busy="true"><div class="loading-state" role="status"><span class="loader"></span><strong>Loading live offers…</strong><span>Fetching data from CheapShark.</span></div></div>
+        <div class="pagination" id="pagination" hidden><button type="button" id="prev-page">← Previous</button><span id="page-label" aria-live="polite">Page 1</span><button type="button" id="next-page">Next →</button></div>
+      </div>
+      <p class="explorer-note">Game art, pricing and store details come from CheapShark. Prices can change and may not include taxes or regional fees.</p>
+    </section>
+
+    <section class="saved-section shell" id="saved-games" aria-labelledby="saved-heading">
+      <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> KEEP A FEW IN MIND</p><h2 id="saved-heading">Your saved <span>games.</span></h2></div><p>Keep the games you like. Choose which ones to include in your plan.</p></div>
+      <p class="storage-notice" id="storage-notice">Saved in this browser. No account or checkout here.</p>
+      <div class="saved-toolbar" id="saved-toolbar" hidden><div><button type="button" class="text-button" id="select-all-saved">Select all</button><button type="button" class="text-button" id="select-none-saved">Select none</button></div><button type="button" class="button button-outline" id="refresh-saved">Refresh prices</button></div>
+      <p class="refresh-status" id="refresh-status" role="status"></p>
+      <div class="saved-layout"><div id="saved-items"></div>
+        <aside class="plan-summary" aria-labelledby="plan-heading"><p class="eyebrow">THIS TIME, I'M THINKING...</p><h3 id="plan-heading">My game plan</h3><div id="plan-totals" aria-live="polite"></div>
+          <form id="plan-budget-form"><label for="plan-budget">Total budget <span>USD · optional</span></label><div class="plan-budget-row"><input id="plan-budget" name="budget" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" placeholder="e.g. 40"><button type="submit" class="button button-outline">Set</button></div></form>
+          <p id="plan-budget-status" class="budget-status" aria-live="polite"></p><div id="plan-by-store"></div><p class="plan-disclaimer">An estimate, not a checkout total. Prices are in USD and may exclude taxes and fees. Check availability and activation details at each store before paying.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="how-section" id="how-it-works" aria-labelledby="how-heading">
+      <div class="shell how-layout">
+        <div class="how-heading"><p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> THE IDEA</p><h2 id="how-heading">It's about more than <span>the discount.</span></h2><p>One big percentage cannot tell you the full story. These three checks put the prices in context.</p></div>
+        <div class="how-grid">
+          <article class="how-card"><span class="step-number">01</span><h3>Start with today's price</h3><p>See what a participating store currently lists for the game.</p></article>
+          <article class="how-card"><span class="step-number">02</span><h3>Compare the stores</h3><p>View the available offers for one title side by side.</p></article>
+          <article class="how-card"><span class="step-number">03</span><h3>Check the recorded low</h3><p>Look at CheapShark's historical low without mistaking it for a current deal.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="data-section shell" id="data-notes" aria-labelledby="data-heading">
+      <div><p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> DATA &amp; SOURCES</p><h2 id="data-heading">A little context <span>goes a long way.</span></h2></div>
+      <div class="data-details">
+        <details open><summary>Where do the prices come from?</summary><p>The game details, current offers, store information and historical lows come from the <a href="https://apidocs.cheapshark.com/" target="_blank" rel="noopener noreferrer">CheapShark REST API</a>. This is a student project and is not affiliated with the stores.</p></details>
+        <details><summary>What do the store badges mean?</summary><p>They identify PC game retailers returned by CheapShark, not console compatibility. Not every deal appears at every store. The deal cards display the retailers in the results we received, and a game's detail view requests additional store offers.</p></details>
+        <details><summary>Why are prices in USD?</summary><p>CheapShark provides prices in US dollars. Taxes, regional availability, store discounts, exchange rates and payment fees can affect the final checkout price.</p></details>
+        <details><summary>Is the historical low available today?</summary><p>Not necessarily. “Lowest price recorded” is a past value tracked by CheapShark. The lowest current listed offer is calculated from the store offers returned by the API for that title. Prices may change before checkout.</p></details>
+        <details><summary>Where are my saved games kept?</summary><p>Your list and budget stay in this browser using local storage. They are not synced across devices, browsers or website addresses. Clearing site data removes them. Private browsing and local HTML files may not keep your list. There is no account, payment or automatic purchase.</p></details>
+        <details><summary>How is my planned total calculated?</summary><p>One copy of each selected game is included. By default we use its lowest returned store offer, or the store you choose. We add prices in cents to avoid rounding errors. Missing quotes are excluded and marked as incomplete, not counted as free. Refresh failures keep older quotes clearly labelled. Separate stores have separate checkouts.</p></details>
+        <details><summary>Is there a full price history chart?</summary><p>Not in this version. The CheapShark response used here contains a recorded low and current offers, not a dated series of past prices. We compare those two references without inventing a curve. When the API provides a Steam app ID, game details link to its SteamDB record in a new tab. That history is for Steam, not all stores.</p></details>
+        <details><summary>How recent is the data?</summary><p>We request data when you browse, search or open game details. CheapShark refreshes its own pricing data periodically and may impose rate limits. This page includes a visible loading state, error messages and manual retries.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><svg class="footer-landscape" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><g id="fir"><path d="M0 0l-12 16h5l-14 17h8l-18 22h22v17h18V55h22L13 33h8L7 16h5Z"/></g></defs>
+<path fill="#a9b7a0" d="M0 173C230 147 320 215 520 166S851 160 1038 145s260-71 402-51v226H0Z"/>
+<g fill="#809780"><use href="#fir" transform="translate(1250 43) scale(.8)"/><use href="#fir" transform="translate(1320 21) scale(1.1)"/><use href="#fir" transform="translate(1400 56) scale(.9)"/></g>
+<path fill="#3e5c48" d="M0 203c130 13 255-63 411-64s336 73 511 26 327-59 518-16v171H0Z"/>
+<g fill="#254937"><use href="#fir" transform="translate(43 65) scale(1.55)"/><use href="#fir" transform="translate(101 47) scale(1.9)"/><use href="#fir" transform="translate(168 100) scale(1.1)"/><use href="#fir" transform="translate(1357 119) scale(1.1)"/></g>
+<path fill="#173d31" d="M0 237c240-60 421 45 628 9 220-38 355 1 500-21s218-60 312-32v127H0Z"/>
+<g fill="#103428" transform="translate(1218 109)"><path d="M25 84c-22 6-27-12-22-29 2-9 13-8 10 0-5 14-1 21 11 17 1-15 9-25 20-29V25L54 8l9 14 13-4 12-14 3 25c7 15 3 25-9 34l-2 25H25Z"/><path d="M38 78l-6 18h22l7-14 9 14h17l-8-27Z"/><path fill="#f2cf88" d="M65 34h4v4h-4Zm15-2h4v4h-4Z"/></g></svg><div class="shell footer-content"><div class="footer-sign"><span>Good games.</span><span>Better prices.</span><span aria-hidden="true">→</span></div><div class="footer-farewell"><p>Find games you want. Pay less.</p><span aria-hidden="true">♥</span></div><div class="footer-base"><a href="#top" class="footer-brand"><img src="assets/pixel-cat.svg" alt="" width="30" height="30"><span>beforeyoubuy.</span></a><p>Created for DESN31927 · Oliver Chen · <a href="https://apidocs.cheapshark.com/" target="_blank" rel="noopener noreferrer">CheapShark data source ↗</a></p></div></div></footer>
+
+ </div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="detail-dialog" aria-label="Game price comparison"><div class="dialog-inner"><div class="dialog-top"><span class="eyebrow">GAME DETAILS &amp; PRICES</span><button type="button" id="dialog-close" class="icon-button" aria-label="Close game details">×</button></div><div id="detail-body"></div></div></dialog>
+</body>
+</html>

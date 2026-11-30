@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf9f3">
+  <meta name="description" content="After You Buy is a purchase journal for PC game players. Record why you bought a game, return later, and reflect on whether it was worth it.">
+  <title>After You Buy | The Story After Checkout</title>
+  <link rel="icon" type="image/svg+xml" href="./after-logo.svg">
+  <!-- Reuse Project 1's visual foundations, then add the Project 2 components. -->
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+  <script src="./selects.js" defer></script>
+</head>
+<body class="aby-page">
+  <div class="site-frame aby-frame">
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header aby-header">
+      <div class="shell nav-wrap aby-header-inner">
+        <a class="brand aby-brand" href="/after-you-buy/" aria-label="After You Buy homepage">
+          <img src="./after-logo.svg" width="38" height="38" alt="" class="brand-icon">
+          <span>after<span class="brand-accent">you</span>buy<span class="brand-dot">.</span></span>
+        </a>
+        <nav class="aby-nav" aria-label="Main navigation">
+          <a href="/" class="aby-nav-before">← Before You Buy</a>
+          <a href="#journal">My Purchases</a>
+          <a class="aby-nav-active" href="#add-purchase" aria-current="page">After You Buy <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="aby-hero" aria-labelledby="hero-title">
+        <div class="shell aby-hero-grid">
+          <div class="aby-hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> AFTER THE PURCHASE</p>
+            <h1 id="hero-title">The story doesn't end <span>at checkout</span></h1>
+            <p class="aby-hero-description">Remember why you bought it. Come back after you play and write what actually happened.</p>
+            <div class="aby-hero-actions">
+              <a href="#add-purchase" class="button button-primary">+ Add a purchase <span aria-hidden="true">→</span></a>
+              <a href="#journal" class="button button-outline">Open my journal <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="aby-microcopy">Only the game title is required. You can add the rest later.</p>
+          </div>
+          <div class="aby-hero-scene">
+            <img src="./after-hero-selected.webp" alt="A cozy vector-style night illustration of a calico cat reflecting on a game purchase beside a journal and arcade cabinet" class="aby-hero-art" decoding="async" fetchpriority="high">
+          </div>
+        </div>
+      </section>
+
+      <section class="aby-metrics-band" aria-label="Journal overview">
+        <div class="shell aby-metrics">
+          <div class="aby-metric"><strong id="stat-count">—</strong><span>purchases recorded</span></div>
+          <div class="aby-metric"><strong id="stat-playing">—</strong><span>currently playing</span></div>
+          <div class="aby-metric"><strong id="stat-rated">—</strong><span>rated purchases</span></div>
+        </div>
+      </section>
+
+
+      <section class="shell aby-workspace" aria-label="Your purchase journal">
+        <div class="aby-form-panel" id="add-purchase">
+          <div class="aby-panel-heading">
+            <span class="aby-panel-label">NEW PURCHASE</span>
+            <h2>Add a purchase<span class="aby-dot">.</span></h2>
+            <p>Start with the game title. Price and notes are optional.</p>
+          </div>
+          <form id="purchase-form" class="aby-form" novalidate>
+            <div class="aby-field">
+              <label for="gameTitle">Game title <span class="aby-required">*</span></label>
+              <input id="gameTitle" name="gameTitle" type="text" placeholder="e.g. Stardew Valley" maxlength="120" required autocomplete="off">
+            </div>
+            <div class="aby-field-row">
+              <div class="aby-field">
+                <label for="amount">Price paid <span class="aby-optional">Optional</span></label>
+                <input id="amount" name="amount" type="text" inputmode="decimal" placeholder="19.99" autocomplete="off" aria-describedby="price-note">
+              </div>
+              <div class="aby-field">
+                <label for="currency">Currency</label>
+                <select id="currency" name="currency" aria-label="Currency of original purchase">
+                  <option value="CAD">CAD · Canadian Dollar</option>
+                </select>
+              </div>
+            </div>
+            <p class="aby-field-help" id="price-note">Record the amount you actually paid in its original currency. No exchange-rate conversion is applied.</p>
+            <div class="aby-field">
+              <label for="purchaseReason">What made you buy it? <span class="aby-optional">Optional</span></label>
+              <textarea id="purchaseReason" name="purchaseReason" rows="3" maxlength="1200" placeholder="A sale, a friend's recommendation, the art style, or just curiosity…"></textarea>
+            </div>
+            <div class="aby-field">
+              <label for="expectation">What were you hoping for? <span class="aby-optional">Optional</span></label>
+              <textarea id="expectation" name="expectation" rows="3" maxlength="1200" placeholder="A cozy weekend, a good story, time with friends…"></textarea>
+            </div>
+            <label class="aby-check" for="isRetrospective">
+              <input type="checkbox" id="isRetrospective" name="isRetrospective">
+              <span>I'm adding a purchase from the past.</span>
+            </label>
+            <p id="create-error" class="aby-feedback aby-feedback-error" role="alert" hidden></p>
+            <p id="create-success" class="aby-feedback aby-feedback-success" role="status" hidden></p>
+            <button class="button button-primary aby-submit" type="submit" id="save-button">Save purchase <span aria-hidden="true">→</span></button>
+            <p class="aby-field-help">You can add a star rating, Worth It judgment, and a reflection later.</p>
+          </form>
+        </div>
+
+        <div class="aby-journal-panel" id="journal">
+          <div class="aby-journal-head">
+            <div>
+              <span class="aby-panel-label">PURCHASE JOURNAL</span>
+              <h2>My purchases<span class="aby-dot">.</span></h2>
+              <p>See what you bought and update your thoughts when you have played.</p>
+            </div>
+            <button type="button" id="refresh-purchases" class="aby-refresh" title="Reload purchases" aria-label="Reload purchases">↻ Refresh</button>
+          </div>
+          <div class="aby-toolbar">
+            <label class="aby-search-label" for="search-purchases">Search purchases</label>
+            <input type="search" id="search-purchases" placeholder="⌕  Find a game in your journal…" autocomplete="off">
+            <label class="aby-search-label" for="filter-status">Filter by play status</label>
+            <select id="filter-status">
+              <option value="all">All play statuses</option>
+              <option value="not_started">Not started</option>
+              <option value="playing">Playing</option>
+              <option value="completed">Completed</option>
+              <option value="stopped">Stopped</option>
+            </select>
+          </div>
+          <p id="journal-count" class="aby-result-count" aria-live="polite">Loading your journal…</p>
+          <div id="purchase-list" class="aby-purchase-list" aria-live="polite" aria-busy="true">
+            <div class="aby-empty">Loading records from MongoDB…</div>
+          </div>
+          <p class="aby-limit-note">Showing up to 50 records. Search and filters apply to the loaded entries.</p>
+        </div>
+      </section>
+
+    </main>
+
+<footer class="aby-footer aby-footer-reference" aria-label="After You Buy footer">
+  <!-- Desktop: approved composition reproduced at its original 1672:386 aspect ratio.
+       The image is decorative; invisible semantic links below keep navigation usable. -->
+  <div class="aby-footer-reference-desktop">
+    <img src="./after-footer-exact.webp" alt="" class="aby-footer-reference-art" loading="lazy" decoding="async">
+    <a href="/after-you-buy/" class="aby-footer-link-area aby-footer-logo-area" aria-label="After You Buy homepage"></a>
+    <a href="/" class="aby-footer-link-area aby-footer-return-area" aria-label="Back to Before You Buy"></a>
+  </div>
+  <!-- Mobile: live HTML text and adapted artwork so nothing becomes tiny or cropped. -->
+  <div class="aby-footer-reference-mobile">
+    <svg class="aby-footer-mobile-wave" viewBox="0 0 420 100" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0H420V25C361 15 310 6 246 29C155 60 98 64 0 42Z" fill="#fbf9f3"/>
+      <path d="M0 43C99 65 161 62 246 30C310 9 365 17 420 25V36C348 25 294 24 245 40C140 76 76 77 0 56Z" fill="#a5baa0"/>
+    </svg>
+    <div class="aby-footer-mobile-layout">
+      <a href="/after-you-buy/" class="aby-footer-mobile-brand">
+        <img src="./after-logo.svg" alt="" width="34" height="34">
+        <span>after<span>you</span>buy<span class="aby-footer-mobile-dot">.</span></span>
+      </a>
+      <p class="aby-footer-mobile-phrase">Good games have afterstories, too.</p>
+      <a class="aby-footer-mobile-return" href="/">Back to Before You Buy ↗</a>
+      <img class="aby-footer-mobile-art" src="./after-footer-vignette.webp" alt="" loading="lazy" decoding="async">
+    </div>
+  </div>
+</footer>
+  </div>
+
+  <dialog id="edit-dialog" class="aby-dialog" aria-labelledby="edit-heading">
+    <div class="aby-dialog-head">
+      <div><span class="aby-panel-label">RETURN TO YOUR STORY</span><h2 id="edit-heading">Edit &amp; reflect</h2></div>
+      <button type="button" class="aby-close" id="edit-close" aria-label="Close edit dialog">×</button>
+    </div>
+    <form id="edit-form" class="aby-edit-form" novalidate>
+      <input type="hidden" id="edit-id" name="id">
+      <div class="aby-field">
+        <label for="edit-gameTitle">Game title <span class="aby-required">*</span></label>
+        <input id="edit-gameTitle" name="gameTitle" type="text" maxlength="120" required>
+      </div>
+      <div class="aby-field-row">
+        <div class="aby-field"><label for="edit-amount">Price paid</label><input id="edit-amount" name="amount" type="text" inputmode="decimal"></div>
+        <div class="aby-field"><label for="edit-currency">Currency</label><select id="edit-currency" name="currency"></select></div>
+      </div>
+      <div class="aby-field-row">
+        <div class="aby-field"><label for="edit-playStatus">Play status</label>
+          <select id="edit-playStatus" name="playStatus"><option value="not_started">Not started</option><option value="playing">Playing</option><option value="completed">Completed</option><option value="stopped">Stopped</option></select>
+        </div>
+        <div class="aby-field"><label for="edit-ratingStars">Star rating</label>
+          <select id="edit-ratingStars" name="ratingStars"><option value="">Not rated yet</option><option value="1">★ 1 star</option><option value="2">★★ 2 stars</option><option value="3">★★★ 3 stars</option><option value="4">★★★★ 4 stars</option><option value="5">★★★★★ 5 stars</option></select>
+        </div>
+      </div>
+      <div class="aby-field"><label for="edit-worthIt">Was it worth it?</label>
+        <select id="edit-worthIt" name="worthIt"><option value="">I'd rather decide later</option><option value="worth_it">Yes, worth it</option><option value="somewhat">Somewhat</option><option value="not_worth_it">Not really</option><option value="not_sure">I'm not sure</option></select>
+      </div>
+      <div class="aby-field"><label for="edit-purchaseReason">Why did you buy it?</label><textarea id="edit-purchaseReason" name="purchaseReason" rows="2" maxlength="1200"></textarea></div>
+      <div class="aby-field"><label for="edit-expectation">What did you expect?</label><textarea id="edit-expectation" name="expectation" rows="2" maxlength="1200"></textarea></div>
+      <div class="aby-field"><label for="edit-reflection">How was the real experience?</label><textarea id="edit-reflection" name="reflection" rows="4" maxlength="2400" placeholder="What surprised you? Has your opinion changed?"></textarea></div>
+      <label class="aby-check" for="edit-isRetrospective"><input type="checkbox" id="edit-isRetrospective" name="isRetrospective"><span>This was a purchase from the past.</span></label>
+      <p id="edit-error" class="aby-feedback aby-feedback-error" role="alert" hidden></p>
+      <div class="aby-dialog-actions">
+        <button type="button" class="button button-outline" id="edit-cancel">Cancel</button>
+        <button type="submit" class="button button-primary" id="edit-save">Save changes <span aria-hidden="true">→</span></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="delete-dialog" class="aby-dialog aby-confirm" aria-labelledby="delete-heading">
+    <div class="aby-dialog-head">
+      <div><span class="aby-panel-label">A LITTLE DOUBLE CHECK</span><h2 id="delete-heading">Delete this purchase?</h2></div>
+      <button type="button" class="aby-close" id="delete-close" aria-label="Close delete dialog">×</button>
+    </div>
+    <p id="delete-description">This will permanently delete the selected test record from MongoDB.</p>
+    <p id="delete-error" class="aby-feedback aby-feedback-error" role="alert" hidden></p>
+    <div class="aby-dialog-actions">
+      <button type="button" class="button button-outline" id="delete-cancel">Keep record</button>
+      <button type="button" class="button aby-danger-button" id="delete-confirm">Yes, delete it</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="aby-toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

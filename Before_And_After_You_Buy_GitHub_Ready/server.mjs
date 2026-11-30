@@ -289,7 +289,7 @@ async function start() {
       console.log("Using LOCAL DEMO DATA (not MongoDB). See README.md to connect Atlas.");
     }
     // Bind to the user's own computer; this is not a public multi-user app.
-    app.listen(PORT, "127.0.0.1", () => {
+    app.listen(PORT, "0.0.0.0", () => {
       console.log(`Before You Buy: http://localhost:${PORT}/`);
       console.log(`After You Buy:  http://localhost:${PORT}/after-you-buy/`);
       console.log(`API:            http://localhost:${PORT}/api/purchases`);

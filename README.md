@@ -9,7 +9,7 @@ Then I made **After You Buy**. A game can look like a great deal and still turn 
 
 Both pages share the same cozy arcade style. I kept the cat, the green colours, and the game inspired details. The second page has its own night scene and a journal theme. I wanted them to feel connected without looking exactly the same.
 
-![A quiet evening with a cat, an arcade game and an open journal](public/after-you-buy/after-hero-selected.webp)
+![A quiet evening with a cat, an arcade game and an open journal](Before_And_After_You_Buy_GitHub_Ready/public/after-you-buy/after-hero-selected.webp)
 
 ## Open the project
 
